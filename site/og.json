@@ -1,0 +1,1 @@
+{"name": "unifi-cloudflare-ddns", "tagline": "Dynamic DNS for UniFi, on Cloudflare.", "facts": [["3", "steps to set up"], ["1", "zone the token may reach"], ["2", "record types: IPv4 and IPv6"]]}

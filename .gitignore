@@ -170,3 +170,7 @@ dist
 
 .dev.vars
 .wrangler/
+
+# Built website
+_site/
+__pycache__/

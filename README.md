@@ -6,6 +6,8 @@
 
 <p align="center"><b>A Cloudflare Worker that lets UniFi devices keep a Cloudflare DNS record pointed at your changing home IP.</b> UniFi OS has no native Cloudflare DDNS provider — this Worker is the bridge.</p>
 
+<p align="center"><a href="https://ry-ops.github.io/unifi-cloudflare-ddns/"><b>See the website</b></a></p>
+
 <p align="center">
   <img src="https://img.shields.io/badge/Cloudflare-Worker-F6821F?logo=cloudflare&logoColor=white" alt="Cloudflare Worker">
   <img src="https://img.shields.io/badge/UniFi-UDM--Pro%20%C2%B7%20USG-00a2ff?logo=ubiquiti&logoColor=white" alt="UniFi">
@@ -26,7 +28,7 @@ Your UniFi gateway calls the Worker whenever its WAN IP changes, passing the new
 3. **Finds** the matching `A`/`AAAA` record (which must already exist).
 4. **Updates** it to the new IP — `A` for IPv4, `AAAA` for IPv6, chosen automatically.
 
-Pass `ip=auto` to use the client's own IP. The token lives only on the Worker; nothing sensitive sits on the UniFi device.
+Pass `ip=auto` to use the client's own IP. The Worker stores no token: UniFi sends it with every update, so it sits in your UniFi Dynamic DNS settings. That's why it should reach only the one zone.
 
 ## Three-step setup
 
